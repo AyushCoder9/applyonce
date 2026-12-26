@@ -1,0 +1,101 @@
+- generic [ref=f8e1]:
+  - main [ref=f8e2]:
+    - generic [ref=f8e7]:
+      - link "ApplyOnce home" [ref=f8e8] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e9]: ApplyOnce
+      - generic [ref=f8e17]:
+        - generic [ref=f8e18]: Hosted by Northstar Education
+        - generic [ref=f8e20]: Powered by ApplyOnce
+      - link "Privacy" [ref=f8e21] [cursor=pointer]:
+        - /url: /security
+    - generic [ref=f8e26]:
+      - generic [ref=f8e27]:
+        - generic [ref=f8e28]:
+          - generic [ref=f8e29]: Admissions
+          - generic [ref=f8e31]: Form v1
+        - generic [ref=f8e32]:
+          - heading "Northstar Undergraduate 2026" [level=1] [ref=f8e33]
+          - paragraph [ref=f8e34]: A calmer admissions form for Northstar Education applicants.
+        - generic "Application progress" [ref=f8e35]:
+          - generic [ref=f8e36]:
+            - generic [ref=f8e37]: "1"
+            - strong [ref=f8e38]: Your details
+          - generic [ref=f8e39]:
+            - generic [ref=f8e40]: "2"
+            - strong [ref=f8e41]: Review and consent
+          - generic [ref=f8e42]:
+            - generic [ref=f8e43]: "3"
+            - strong [ref=f8e44]: Receipt
+        - alert [ref=f8e158]:
+          - generic [ref=f8e162]: Complete your name, email, and every required field before reviewing.
+        - generic [ref=f8e45]:
+          - generic [ref=f8e46]:
+            - generic [ref=f8e48]:
+              - text: Step 1 of 2
+              - heading "Tell us about yourself" [level=2] [ref=f8e49]
+            - generic [ref=f8e53]:
+              - generic [ref=f8e54]:
+                - generic [ref=f8e56]:
+                  - text: Your full name
+                  - emphasis [ref=f8e57]: Required
+                - textbox "Your full name Required" [ref=f8e58]
+              - generic [ref=f8e59]:
+                - generic [ref=f8e61]:
+                  - text: Email address
+                  - emphasis [ref=f8e62]: Required
+                - textbox "Email address Required" [ref=f8e63]
+          - generic [ref=f8e64]:
+            - generic [ref=f8e66]:
+              - text: Application information
+              - heading "Only what this application needs" [level=2] [ref=f8e67]
+            - generic [ref=f8e72]:
+              - generic [ref=f8e73]:
+                - generic [ref=f8e75]:
+                  - text: Latest academic record
+                  - emphasis [ref=f8e76]: Required
+                - textbox "Latest academic record Required" [ref=f8e77]
+              - generic [ref=f8e78]:
+                - generic [ref=f8e80]:
+                  - text: Preferred course
+                  - emphasis [ref=f8e81]: Required
+                - combobox "Preferred course Required Choose your first preference." [ref=f8e82]:
+                  - option "Choose an option" [selected]
+                  - option "Computer Science"
+                  - option "Data Science"
+                  - option "Economics"
+                  - option "Design"
+                - generic [ref=f8e83]: Choose your first preference.
+          - generic [ref=f8e84]:
+            - generic [ref=f8e86]:
+              - text: Documents
+              - heading "Keep your documents private" [level=2] [ref=f8e87]
+            - paragraph [ref=f8e91]: Upload only what this application requests. Required documents can be added now or after submission if the partner asks for them.
+            - generic [ref=f8e93]:
+              - generic [ref=f8e98]:
+                - strong [ref=f8e99]: Class XII marksheet
+                - generic [ref=f8e100]: Required before review is complete
+              - link "Sign in to add" [ref=f8e101] [cursor=pointer]:
+                - /url: /sign-in
+          - generic [ref=f8e106]:
+            - generic [ref=f8e107]: Your progress stays in this browser until you submit.
+            - button "Review information" [active] [ref=f8e111] [cursor=pointer]
+      - complementary [ref=f8e114]:
+        - generic [ref=f8e115]: Before you share
+        - heading "You stay in control." [level=2] [ref=f8e120]
+        - paragraph [ref=f8e121]: Northstar Education is requesting this information only to evaluate an undergraduate admission application for the 2026 intake.
+        - generic [ref=f8e122]:
+          - generic [ref=f8e123]: Fields you review here
+          - generic [ref=f8e127]: Documents shown before sharing
+          - generic [ref=f8e131]: Consent receipt after submission
+          - generic [ref=f8e135]: ApplyOnce never submits twice
+        - link "Read the privacy boundary" [ref=f8e139] [cursor=pointer]:
+          - /url: /security
+    - generic [ref=f8e142]:
+      - link "ApplyOnce home" [ref=f8e143] [cursor=pointer]:
+        - /url: /
+        - generic [ref=f8e144]: ApplyOnce
+      - generic [ref=f8e152]: ApplyOnce keeps applications clearer, safer, and easier to finish.
+      - link "View source" [ref=f8e153] [cursor=pointer]:
+        - /url: https://github.com/AyushCoder9/applyonce
+  - alert [ref=f8e6]

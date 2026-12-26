@@ -1,0 +1,110 @@
+- generic [ref=f10e1]:
+  - main [ref=f10e2]:
+    - generic [ref=f10e3]:
+      - generic [ref=f10e4]:
+        - link "ApplyOnce home" [ref=f10e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f10e6]: ApplyOnce
+        - generic [ref=f10e15]: Citizen application wallet
+      - generic [ref=f10e16]:
+        - generic [ref=f10e17]: Synthetic demo · live data
+        - button "Notifications" [active] [ref=f10e21] [cursor=pointer]
+        - generic [ref=f10e25]: AM
+    - generic [ref=f10e26]:
+      - complementary [ref=f10e27]:
+        - generic [ref=f10e28]: Workspace
+        - navigation "Demo navigation" [ref=f10e29]:
+          - button "Overview" [ref=f10e30] [cursor=pointer]
+          - button "My profile 98%" [ref=f10e36] [cursor=pointer]:
+            - text: My profile
+            - generic [ref=f10e40]: 98%
+          - button "Applications 1" [ref=f10e41] [cursor=pointer]:
+            - text: Applications
+            - generic [ref=f10e45]: "1"
+          - button "Consent log" [ref=f10e46] [cursor=pointer]
+        - generic [ref=f10e51]:
+          - generic [ref=f10e52]: AM
+          - generic [ref=f10e53]:
+            - strong [ref=f10e54]: Aanya Mehta
+            - generic [ref=f10e55]: Student profile
+      - generic [ref=f10e59]:
+        - generic [ref=f10e60]:
+          - generic [ref=f10e61]:
+            - heading "Good evening, Aanya." [level=1] [ref=f10e62]
+            - paragraph [ref=f10e63]: Your profile is ready for the next application.
+          - generic [ref=f10e64]: Profile verified · 14 Aug 2026
+        - generic [ref=f10e68]:
+          - generic [ref=f10e69]:
+            - generic [ref=f10e70]: Next best action
+            - heading "Apply for National STEM Entrance 2026" [level=2] [ref=f10e71]
+            - paragraph [ref=f10e72]: The portal needs 38 fields. ApplyOnce can assemble 35 from your approved profile and ask you only for what is new.
+            - generic [ref=f10e73]:
+              - button "Open exam portal" [ref=f10e74] [cursor=pointer]
+              - generic [ref=f10e77]: Closes in 12 days
+            - generic [ref=f10e81]: You control what gets shared
+          - generic [ref=f10e86]:
+            - generic [ref=f10e87]: Application readiness
+            - heading "Almost everything is already here." [level=3] [ref=f10e88]
+            - generic [ref=f10e89]:
+              - strong [ref=f10e91]: 92%
+              - generic [ref=f10e92]:
+                - strong [ref=f10e93]: 35 / 38 fields ready
+                - generic [ref=f10e94]: Three fields will be requested from you at submission.
+            - generic [ref=f10e95]:
+              - generic [ref=f10e96]: Last verified
+              - strong [ref=f10e97]: Today, 6:42 PM
+        - generic [ref=f10e98]:
+          - generic [ref=f10e99]:
+            - generic [ref=f10e100]:
+              - generic [ref=f10e101]:
+                - generic [ref=f10e102]: Your applications
+                - heading "Keep every outcome in one place" [level=3] [ref=f10e103]
+              - link "View timeline" [ref=f10e104] [cursor=pointer]:
+                - /url: "#activity"
+            - generic [ref=f10e107]:
+              - generic [ref=f10e114]:
+                - strong [ref=f10e115]: National STEM Entrance 2026
+                - generic [ref=f10e116]: Engineering · Undergraduate · 38 fields
+              - generic [ref=f10e117]: Draft
+              - button "Resume" [ref=f10e121] [cursor=pointer]
+          - generic [ref=f10e122]:
+            - generic [ref=f10e123]:
+              - generic [ref=f10e124]:
+                - generic [ref=f10e125]: Connected sources
+                - heading "Trusted by you" [level=3] [ref=f10e126]
+              - link "Manage" [ref=f10e127] [cursor=pointer]:
+                - /url: "#sources"
+            - generic [ref=f10e130]:
+              - generic [ref=f10e131]:
+                - strong [ref=f10e142]: MeriPehchaan
+                - generic [ref=f10e143]: Connected
+              - generic [ref=f10e144]:
+                - strong [ref=f10e150]: DigiLocker
+                - generic [ref=f10e151]: Connected
+              - generic [ref=f10e152]:
+                - strong [ref=f10e157]: APAAR
+                - generic [ref=f10e158]: Connected
+        - generic [ref=f10e159]:
+          - generic [ref=f10e160]:
+            - generic [ref=f10e161]:
+              - generic [ref=f10e162]: Activity
+              - heading "Nothing gets lost after you press apply" [level=3] [ref=f10e163]
+            - link "See consent log" [ref=f10e164] [cursor=pointer]:
+              - /url: "#activity"
+          - generic [ref=f10e167]:
+            - generic [ref=f10e168]:
+              - generic [ref=f10e172]:
+                - strong [ref=f10e173]: Academic record refreshed
+                - generic [ref=f10e174]: APAAR matched the latest Class XII record.
+              - time [ref=f10e175]: Today
+            - generic [ref=f10e176]:
+              - generic [ref=f10e182]:
+                - strong [ref=f10e183]: Profile packet prepared
+                - generic [ref=f10e184]: 35 fields are ready for National STEM Entrance.
+              - time [ref=f10e185]: Today
+            - generic [ref=f10e186]:
+              - generic [ref=f10e192]:
+                - strong [ref=f10e193]: Consent preferences saved
+                - generic [ref=f10e194]: Nothing is shared until you approve an application packet.
+              - time [ref=f10e195]: Yesterday
+  - alert [ref=f10e196]

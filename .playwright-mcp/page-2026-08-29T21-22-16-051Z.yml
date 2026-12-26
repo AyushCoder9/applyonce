@@ -1,0 +1,130 @@
+- generic [active] [ref=f4e1]:
+  - main [ref=f4e2]:
+    - generic [ref=f4e3]:
+      - generic [ref=f4e4]:
+        - link "ApplyOnce home" [ref=f4e5] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f4e6]: ApplyOnce
+        - navigation "Primary navigation" [ref=f4e14]:
+          - link "How it works" [ref=f4e15] [cursor=pointer]:
+            - /url: "#how-it-works"
+          - link "Privacy" [ref=f4e16] [cursor=pointer]:
+            - /url: "#privacy"
+          - link "For partners" [ref=f4e17] [cursor=pointer]:
+            - /url: /docs
+          - link "Demo" [ref=f4e18] [cursor=pointer]:
+            - /url: /demo
+        - generic [ref=f4e19]:
+          - link "Sign in" [ref=f4e20] [cursor=pointer]:
+            - /url: /sign-in
+          - link "Try the demo" [ref=f4e21] [cursor=pointer]:
+            - /url: /demo
+      - region [ref=f4e24]:
+        - generic [ref=f4e25]:
+          - generic [ref=f4e26]: Citizen application wallet
+          - heading "Your details. Once. Anywhere." [level=1] [ref=f4e28]: Your details.Once. Anywhere.
+          - paragraph [ref=f4e29]: ApplyOnce turns repetitive applications into one clear, consented step. Keep your verified profile ready, then share only what each application needs.
+          - generic [ref=f4e30]:
+            - link "Open the product demo" [ref=f4e31] [cursor=pointer]:
+              - /url: /demo
+            - link "See how it works" [ref=f4e34] [cursor=pointer]:
+              - /url: "#how-it-works"
+          - generic [ref=f4e37]: Synthetic demo data. Real consent is always explicit.
+        - generic "A verified profile connected to three applications" [ref=f4e42]:
+          - generic [ref=f4e50]:
+            - text: Your profile
+            - strong [ref=f4e51]: Verified once
+            - generic [ref=f4e52]: Ready to reuse with consent
+          - generic [ref=f4e69]:
+            - generic [ref=f4e75]:
+              - strong [ref=f4e76]: College admission
+              - generic [ref=f4e77]: 12 fields ready
+            - generic [ref=f4e87]:
+              - strong [ref=f4e88]: Entrance exam
+              - generic [ref=f4e89]: 35 fields ready
+            - generic [ref=f4e98]:
+              - strong [ref=f4e99]: Scholarship
+              - generic [ref=f4e100]: 9 fields ready
+          - generic [ref=f4e104]: Every field stays traceable to its source.
+      - region "ApplyOnce principles" [ref=f4e106]:
+        - generic [ref=f4e107]: Built for the high-friction moments that decide access.
+        - generic [ref=f4e108]:
+          - generic [ref=f4e109]: Verify once
+          - generic [ref=f4e119]: Share with consent
+          - generic [ref=f4e124]: Keep the receipt
+      - region [ref=f4e129]:
+        - generic [ref=f4e130]:
+          - generic [ref=f4e131]:
+            - generic [ref=f4e132]: The simple version
+            - heading "Stop retyping your life." [level=2] [ref=f4e134]
+          - paragraph [ref=f4e135]: Every application asks for a slightly different slice of the same citizen profile. ApplyOnce makes that slice visible.
+        - generic [ref=f4e136]:
+          - article [ref=f4e137]:
+            - generic [ref=f4e138]: "01"
+            - heading "Bring your proof together" [level=3] [ref=f4e148]
+            - paragraph [ref=f4e149]: Keep identity, academics, certificates, and preferences in one citizen-controlled profile.
+          - article [ref=f4e150]:
+            - generic [ref=f4e151]: "02"
+            - heading "See what is requested" [level=3] [ref=f4e154]
+            - paragraph [ref=f4e155]: Every field shows its source, freshness, and why the receiving organization needs it.
+          - article [ref=f4e156]:
+            - generic [ref=f4e157]: "03"
+            - heading "Apply with confidence" [level=3] [ref=f4e161]
+            - paragraph [ref=f4e162]: Review the final packet, approve the purpose, and keep a receipt for every application.
+      - region [ref=f4e163]:
+        - generic [ref=f4e164]:
+          - generic [ref=f4e165]: A better handoff
+          - heading "The citizen sees one form. The system sees five silos." [level=2] [ref=f4e167]
+          - paragraph [ref=f4e168]: Existing services help with identity, documents, and academic records. ApplyOnce connects those verified pieces at the moment a person actually applies.
+          - link "Explore the security model" [ref=f4e169] [cursor=pointer]:
+            - /url: /security
+        - generic [ref=f4e172]:
+          - generic [ref=f4e179]:
+            - strong [ref=f4e180]: DigiLocker
+            - generic [ref=f4e181]: Certificates stays scoped to the application purpose.
+          - generic [ref=f4e195]:
+            - strong [ref=f4e196]: MeriPehchaan
+            - generic [ref=f4e197]: Identity stays scoped to the application purpose.
+          - generic [ref=f4e206]:
+            - strong [ref=f4e207]: Your profile
+            - generic [ref=f4e208]: Preferences stays scoped to the application purpose.
+          - generic [ref=f4e215]:
+            - strong [ref=f4e216]: One reviewable packet
+            - generic [ref=f4e217]: Only the fields the receiving form requested.
+      - region [ref=f4e218]:
+        - generic [ref=f4e219]:
+          - generic [ref=f4e220]: partner form
+          - generic [ref=f4e234]: 35 fields mapped
+          - generic [ref=f4e239]: Consent required
+        - generic [ref=f4e245]:
+          - generic [ref=f4e246]: For colleges and organizers
+          - heading "Give applicants a calmer way in." [level=2] [ref=f4e248]
+          - paragraph [ref=f4e249]: Build a hosted form, map the fields you already need, and receive clean submissions without making a student repeat their entire story.
+          - generic [ref=f4e250]:
+            - generic [ref=f4e251]: Hosted forms
+            - generic [ref=f4e254]: REST API
+            - generic [ref=f4e257]: Signed webhooks
+          - link "See the partner workflow" [ref=f4e260] [cursor=pointer]:
+            - /url: /docs
+      - region [ref=f4e263]:
+        - generic [ref=f4e264]:
+          - generic [ref=f4e265]: Start with one application
+          - heading "One profile. Many doors." [level=2] [ref=f4e267]: One profile.Many doors.
+          - paragraph [ref=f4e268]: Experience the complete citizen journey in a safe synthetic environment.
+        - link "Run the demo" [ref=f4e269] [cursor=pointer]:
+          - /url: /demo
+      - generic [ref=f4e272]:
+        - generic [ref=f4e273]:
+          - link "ApplyOnce home" [ref=f4e274] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f4e275]: ApplyOnce
+          - generic [ref=f4e283]: Designed for faster, clearer public access.
+        - generic [ref=f4e284]:
+          - link "Security" [ref=f4e285] [cursor=pointer]:
+            - /url: /security
+          - link "Partner docs" [ref=f4e286] [cursor=pointer]:
+            - /url: /docs
+          - link "View source code" [ref=f4e287] [cursor=pointer]:
+            - /url: https://github.com/AyushCoder9/applyonce
+        - generic [ref=f4e292]: Build What Moves India · 2026
+  - alert [ref=f4e293]
