@@ -1,6 +1,6 @@
 /** data queue: data.export (JSON+gz to S3, signed URL) and data.erase (30-day grace, legal-hold check, hard delete). */
 import { gzipSync } from "node:zlib";
-import { db, eq, and, gte, inArray, listAccessibleProfiles, getDek, getFacts, audit, user, profiles, documents, consents, applications, auditLog, dataRequests } from "@applyonce/db";
+import { db, eq, and, gte, inArray, listAccessibleProfiles, getDek, getFacts, audit, user, profiles, documents, consents, applications, auditLog, dataRequests, savedAnswers, subscriptions, usageCounters } from "@applyonce/db";
 import { field, scopeContains, documentAllowed } from "@applyonce/schema";
 import { enqueue, type JobMap } from "@applyonce/jobs";
 import { putObject, presignGet } from "../s3";
@@ -20,7 +20,9 @@ export async function dataExport(data: JobMap["data.export"]) {
   const applicationRows = profileIds.length ? await db.select().from(applications).where(inArray(applications.profileId, profileIds)) : [];
   const auditRows = await db.select().from(auditLog).where(eq(auditLog.actorUserId, userId));
 
-  const payload = { exportedAt: new Date().toISOString(), userId, profiles: profilesOut, consents: consentRows, applications: applicationRows, audit: auditRows };
+  const answerRows = profileIds.length ? await db.select().from(savedAnswers).where(inArray(savedAnswers.profileId, profileIds)) : [];
+  const [subscriptionRows, usageRows] = await Promise.all([db.select().from(subscriptions).where(eq(subscriptions.userId, userId)), db.select().from(usageCounters).where(eq(usageCounters.userId, userId))]);
+  const payload = { exportedAt: new Date().toISOString(), userId, profiles: profilesOut, consents: consentRows, applications: applicationRows, savedAnswers: answerRows, subscription: subscriptionRows[0] ?? null, usage: usageRows, audit: auditRows };
   const gz = gzipSync(Buffer.from(JSON.stringify(payload, null, 2)));
   const key = `exports/${userId}/${requestId}.json.gz`;
   await putObject(key, gz, "application/gzip");

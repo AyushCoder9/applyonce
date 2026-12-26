@@ -15,6 +15,7 @@ export async function extensionUser(req: Request) {
 
   const user = await db.query.user.findFirst({ where: eq(t.user.id, row.userId) });
   if (!user) throw new ApiError(401, "EXTENSION_TOKEN_INVALID");
+  if (user.suspendedAt) throw new ApiError(403, "ACCOUNT_SUSPENDED", "This account is suspended. Contact support.");
 
   const { self, all } = await listProfiles(user.id);
   const pid = url.searchParams.get("profile") ?? self?.id ?? all[0]?.id;

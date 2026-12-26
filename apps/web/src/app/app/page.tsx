@@ -19,7 +19,7 @@ export default async function Home() {
   const dek = await getDek(a.ownerUserId);
   const facts = (await getFacts(dek, a.profile.id)).filter(f=>scopeContains(a.scope,f.key) && !field(f.key).system);
   // brand-new user (only the OTP-verified mobile) → onboarding
-  if (a.profile.kind === "self" && a.profile.ownerUserId === s.user.id && !facts.some((f) => f.key !== "contact.mobile_primary")) redirect("/welcome");
+  if (a.profile.kind === "self" && a.profile.ownerUserId === s.user.id && !facts.some((f) => !f.key.startsWith("contact."))) redirect("/welcome");
 
   const coreKeys = CORE.filter((sec) => scopeAllows(a.scope, sec)).flatMap((sec) => fieldsInSection(sec).map((d) => d.key));
   const comp = completion(facts, coreKeys);

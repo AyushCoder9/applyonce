@@ -1,71 +1,58 @@
 /** Message protocol shared by background / content scripts / popup. Plain runtime.sendMessage, no framework. */
 
 export interface FillValue { value: unknown; source: string; verifiedBy: string | null }
+export interface FileRef { id: string; title: string; mime: string }
 
+export interface Profile { id: string; displayName: string; kind: string }
 export interface AuthState {
   connected: boolean;
   apiBase?: string;
   user?: { name: string };
-  profiles?: { id: string; displayName: string; kind: string }[];
+  profiles?: Profile[];
   activeProfileId?: string | null;
   expiresAt?: string;
 }
 
-/** content script (handshake.ts) -> background, after receiving APPLYONCE_EXT_TOKEN from the app page. */
-export interface SetTokenMsg {
-  type: "APPLYONCE_SET_TOKEN";
-  token: string;
-  expiresAt: string;
-  apiBase: string;
-  user: { name: string };
-  profiles: { id: string; displayName: string; kind: string }[];
-}
+export interface Settings { ai: boolean; button: boolean; attach: boolean }
+export const DEFAULT_SETTINGS: Settings = { ai: true, button: true, attach: true };
 
-export interface DisconnectMsg { type: "APPLYONCE_DISCONNECT" }
-export interface AuthStatusMsg { type: "APPLYONCE_AUTH_STATUS" }
-export interface SetActiveProfileMsg { type: "APPLYONCE_SET_ACTIVE_PROFILE"; profileId: string }
-
-export interface FillPlanMsg {
-  type: "APPLYONCE_FILL_PLAN";
-  recipe: string;
-  profileId: string;
-  keys: string[];
-  stepUp?: string;
-}
-export interface FillPlanResult { ok: true; data: { profile: { id: string; displayName: string; kind: string }; values: Record<string, FillValue>; labels: Record<string, string>; missing: string[] } }
-
-export interface DocumentsMsg { type: "APPLYONCE_DOCUMENTS"; profileId: string }
-export interface DocumentUrlMsg { type: "APPLYONCE_DOCUMENT_URL"; documentId: string }
-export interface CreateApplicationMsg {
-  type: "APPLYONCE_CREATE_APPLICATION";
-  recipe: string; externalRef?: string; portalUrl?: string; title: string; orgName: string; kind?: string;
-}
-
-/** background -> any listener, broadcast whenever auth state changes (connect/disconnect/profile switch). */
-export interface AuthChangedMsg { type: "APPLYONCE_AUTH_CHANGED"; state: AuthState }
+export interface FillPlan { profile: Profile; values: Record<string, FillValue>; labels: Record<string, string>; files: Record<string, FileRef>; missing: string[]; locked: string[] }
+export interface MeInfo { name: string; plan: string; planName: string; limits: Record<string, number>; used: Record<string, number>; ai: boolean }
 
 export type BackgroundRequest =
-  | SetTokenMsg | DisconnectMsg | AuthStatusMsg | SetActiveProfileMsg
-  | FillPlanMsg | DocumentsMsg | DocumentUrlMsg | CreateApplicationMsg;
+  | { type: "APPLYONCE_SET_TOKEN"; token: string; expiresAt: string; apiBase: string; user: { name: string }; profiles: Profile[] }
+  | { type: "APPLYONCE_DISCONNECT" }
+  | { type: "APPLYONCE_AUTH_STATUS" }
+  | { type: "APPLYONCE_SET_ACTIVE_PROFILE"; profileId: string }
+  | { type: "APPLYONCE_GET_SETTINGS" }
+  | { type: "APPLYONCE_SET_SETTINGS"; settings: Partial<Settings> }
+  | { type: "APPLYONCE_ME" }
+  | { type: "APPLYONCE_FILL_PLAN"; keys: string[]; stepUp?: string }
+  | { type: "APPLYONCE_MATCH"; fields: { ref: string; label: string; type: string; options?: string[]; context?: string }[] }
+  | { type: "APPLYONCE_ANSWERS"; questions: { ref: string; question: string; type: string; options?: string[]; maxLength?: number }[]; page: { title: string; url: string; text: string }; useAi: boolean }
+  | { type: "APPLYONCE_SAVE_ANSWERS"; items: { question: string; answer: string }[] }
+  | { type: "APPLYONCE_DOC_CONTENT"; documentId: string }
+  | { type: "APPLYONCE_DOCUMENTS" }
+  | { type: "APPLYONCE_CREATE_APPLICATION"; recipe: string; externalRef?: string; portalUrl?: string; title: string; orgName: string; kind?: string; status?: "draft" | "submitted" }
+  | { type: "APPLYONCE_FILL_TAB"; tabId: number; stepUp?: string }
+  | { type: "APPLYONCE_STATUS_TAB"; tabId: number }
+  | { type: "APPLYONCE_OPEN_APP"; path: string };
 
 export type ApiEnvelope<T> = { ok: true; data: T } | { ok: false; error: { code: string; message: string; fields?: Record<string, string> } };
 
-/** content script (fill.ts) -> popup/background: what this page looks like right now. */
-export interface PageStatus {
-  recipeId: string | null;
-  recipeName?: string;
-  status?: "verified" | "community";
-  fieldCount: number;
-  /** fact keys this page's fields resolve to, for the popup to request a fill-plan with. */
-  keys: string[];
+/** What one frame found on its page. */
+export interface PageStatus { recipeId: string | null; recipeName?: string; fieldCount: number; matched: number; questions: number; files: number }
+
+/** What one frame did. */
+export interface FillSummary {
+  filled: number;
+  ai: number;
+  saved: number;
+  files: number;
+  locked: number;
+  needsYou: string[];
+  error?: string;
 }
-export interface GetStatusMsg { type: "APPLYONCE_GET_STATUS" }
-export interface ApplyFillMsg {
-  type: "APPLYONCE_APPLY_FILL";
-  values: Record<string, FillValue>;
-  labels: Record<string, string>;
-}
-export interface FillSummary { filled: number; missing: string[]; refCaptured?: { title: string; orgName: string; externalRef: string } | null }
 
 /** Promise wrapper around chrome.runtime.sendMessage — background always replies with `sendResponse(...)`. */
 export function sendToBackground<T>(msg: BackgroundRequest): Promise<T> {
@@ -77,11 +64,14 @@ export function sendToBackground<T>(msg: BackgroundRequest): Promise<T> {
   });
 }
 
-export function sendToTab<T>(tabId: number, msg: GetStatusMsg | ApplyFillMsg): Promise<T> {
-  return new Promise((resolve, reject) => {
-    chrome.tabs.sendMessage(tabId, msg, (response: T) => {
-      if (chrome.runtime.lastError) { reject(new Error(chrome.runtime.lastError.message)); return; }
-      resolve(response);
-    });
-  });
+export function emptySummary(): FillSummary { return { filled: 0, ai: 0, saved: 0, files: 0, locked: 0, needsYou: [] }; }
+
+export function mergeSummaries(list: (FillSummary | null | undefined)[]): FillSummary {
+  const s = emptySummary();
+  for (const x of list) {
+    if (!x) continue;
+    s.filled += x.filled; s.ai += x.ai; s.saved += x.saved; s.files += x.files; s.locked += x.locked; s.needsYou.push(...x.needsYou);
+    if (x.error && !s.error) s.error = x.error;
+  }
+  return s;
 }

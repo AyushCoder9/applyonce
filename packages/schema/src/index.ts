@@ -9,3 +9,4 @@ export * from "./payload";
 export * from "./readiness";
 
 export * from "./documents";
+export * from "./field-match";

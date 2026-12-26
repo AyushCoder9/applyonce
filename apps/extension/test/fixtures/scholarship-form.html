@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>State Merit Scholarship 2026 — Application</title>
+<style>body{font-family:sans-serif;max-width:760px;margin:24px auto}.row{margin:10px 0}label{display:block;font-weight:600}</style></head>
+<body>
+<main>
+<h1>State Merit Scholarship 2026</h1>
+<p>Scholarship for students who passed Class 12 in 2025 with 75% or more. Selection is based on merit and family income.</p>
+<form id="f" onsubmit="event.preventDefault()">
+  <h2>Personal details</h2>
+  <div class="row"><label for="cn">Candidate's Name *</label><input id="cn" name="cand_name"></div>
+  <div class="row"><label>First name <input name="fn" autocomplete="given-name"></label></div>
+  <div class="row"><span>Date of Birth (DD/MM/YYYY)</span><input name="dob" placeholder="DD/MM/YYYY"></div>
+  <div class="row"><label for="g">Gender</label><select id="g" name="gender"><option value="">Select</option><option value="1">Male</option><option value="2">Female</option><option value="3">Transgender</option></select></div>
+  <fieldset><legend>Category</legend>
+    <label><input type="radio" name="cat" value="GEN"> General</label>
+    <label><input type="radio" name="cat" value="OBC"> OBC (Non-Creamy Layer)</label>
+    <label><input type="radio" name="cat" value="SC"> SC</label>
+    <label><input type="radio" name="cat" value="ST"> ST</label>
+  </fieldset>
+  <div class="row"><label for="em">Email Address</label><input id="em" type="email"></div>
+  <div class="row"><label for="mb">Mobile No.</label><input id="mb" type="tel" maxlength="10"></div>
+  <h2>Father's details</h2>
+  <div class="row"><label for="fa">Name</label><input id="fa"></div>
+  <div class="row"><label for="fo">Occupation</label><input id="fo"></div>
+  <h2>Permanent address</h2>
+  <table><tr><td>Address Line 1</td><td><input name="addr1"></td></tr>
+  <tr><td>District</td><td><input name="dist"></td></tr>
+  <tr><td>PIN code</td><td><input name="pin"></td></tr></table>
+  <h2>Academic details</h2>
+  <div class="row"><label for="p12">Class 12 Percentage</label><input id="p12"></div>
+  <div class="row"><label for="b10">10th Board</label><input id="b10"></div>
+  <h2>Documents</h2>
+  <div class="row"><label for="ph">Upload Photograph (JPG, max 50 KB, 200 x 230 pixels)</label><input id="ph" type="file" accept=".jpg,.jpeg"></div>
+  <h2>Statement</h2>
+  <div class="row"><label for="why">Why do you deserve this scholarship?</label><textarea id="why" rows="4"></textarea></div>
+  <div class="row"><label><input type="checkbox" id="decl"> I hereby declare that the information given is true</label></div>
+  <div class="row"><label for="cap">Enter Captcha</label><input id="cap"></div>
+  <button>Submit</button>
+</form>
+<iframe src="/bank-frame.html" style="width:100%;height:160px;border:1px solid #ccc"></iframe>
+</main></body></html>

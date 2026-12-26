@@ -7,15 +7,23 @@ import { mockProviders } from "./mock";
 import { setuProviders } from "./setu";
 import { createApiSetuDigiLocker } from "./apisetu/digilocker";
 import { providerReadiness, readinessFor } from "./readiness";
+import { msg91Sms, resendEmail } from "./live/messaging";
 
 /** Resolve providers from env. Unsupported or incomplete live modes fail closed. */
 export function getProviders(env: NodeJS.ProcessEnv = process.env): Providers {
   const pick = <K extends keyof Providers>(k: K, envKey: string): Providers[K] => {
     const mode = env[envKey] ?? "mock";
+    // Mock providers fabricate verification and accept a fixed OTP: never in a real deployment.
+    if (mode === "mock" && env.APPLYONCE_MODE === "production") return unavailable(k, `${envKey}=mock is not allowed when APPLYONCE_MODE=production`);
     if (mode === "mock") return mockProviders[k];
     const ready = providerReadiness(env).find((provider) => provider.env === envKey);
     if (mode === "setu") return ready?.state === "misconfigured" ? unavailable(k, ready.blocker) : setuProviders[k];
     if (mode === "disabled") return unavailable(k);
+    if ((mode === "msg91" && k === "sms") || (mode === "resend" && k === "email")) {
+      const ready = providerReadiness(env).find((provider) => provider.env === envKey);
+      if (ready?.state !== "live") return unavailable(k, ready?.blocker);
+      return (k === "sms" ? msg91Sms(env) : resendEmail(env)) as Providers[K];
+    }
     if (mode === "apisetu" && k === "digilocker") {
       const directReadiness = readinessFor("digilocker", env);
       if (directReadiness.state === "approval_pending" || directReadiness.state === "misconfigured") return unavailable(k, directReadiness.blocker);
@@ -40,3 +48,4 @@ function unavailable<K extends keyof Providers>(name: K, reason?: string): Provi
 }
 export const providers = getProviders();
 export { mockProviders } from "./mock";
+export { msg91Sms, resendEmail } from "./live/messaging";

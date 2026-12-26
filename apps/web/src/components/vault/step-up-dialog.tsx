@@ -14,6 +14,8 @@ export interface StepUpDialogProps { open: boolean; onOpenChange: (o: boolean) =
 export function StepUpDialog({ open, onOpenChange, onDone, locale = "en", reason }: StepUpDialogProps) {
   const { data } = useSession();
   const phone = (data?.user as { phoneNumber?: string | null } | undefined)?.phoneNumber ?? "";
+  const email = !phone && data?.user.email && !data.user.email.endsWith("@phone.applyonce.local") ? data.user.email : "";
+  const target = phone || email;
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -21,17 +23,17 @@ export function StepUpDialog({ open, onOpenChange, onDone, locale = "en", reason
   const mock = process.env.NEXT_PUBLIC_MOCK_OTP !== "0";
 
   const send = useCallback(async () => {
-    if (!phone) return;
-    const r = await authClient.phoneNumber.sendOtp({ phoneNumber: phone });
+    if (!target) return;
+    const r = phone ? await authClient.phoneNumber.sendOtp({ phoneNumber: phone }) : await authClient.emailOtp.sendVerificationOtp({ email, type: "sign-in" });
     if (r.error) setErr(r.error.message ?? "Could not send OTP"); else setSent(true);
-  }, [phone]);
+  }, [phone, email, target]);
   useEffect(() => { if (open) { setCode(""); setErr(null); setSent(false); void send(); } }, [open, send]);
 
   const finish = (ok: boolean) => { onDone(ok); onOpenChange(false); };
   const verify = async (c = code) => {
     if (c.length !== 6) return;
     setBusy(true); setErr(null);
-    try { await api("/auth/step-up", { method: "POST", json: { method: "otp", code: c } }); finish(true); }
+    try { await api("/auth/step-up", { method: "POST", json: { method: phone ? "otp" : "email_otp", code: c } }); finish(true); }
     catch (e) { setErr((e as Error).message); setCode(""); }
     finally { setBusy(false); }
   };
@@ -60,7 +62,7 @@ export function StepUpDialog({ open, onOpenChange, onDone, locale = "en", reason
               {mock && <Alert status="accent"><Alert.Indicator /><Alert.Content><Alert.Title>{tr(locale, "Demo: OTP is 123456", "डेमो: OTP है 123456")}</Alert.Title></Alert.Content></Alert>}
               {err && <Alert status="danger"><Alert.Indicator /><Alert.Content><Alert.Title>{err}</Alert.Title></Alert.Content></Alert>}
               <div className="grid gap-2">
-                <div className="text-sm text-ink-2">{sent ? tr(locale, `Code sent to ${phone}`, `${phone} पर कोड भेजा गया`) : tr(locale, "Sending code…", "कोड भेज रहे हैं…")}</div>
+                <div className="text-sm text-ink-2">{!target ? tr(locale, "Use your passkey, or add a mobile number in Settings to receive codes.", "पासकी इस्तेमाल करें, या कोड पाने के लिए सेटिंग्स में मोबाइल जोड़ें।") : sent ? tr(locale, `Code sent to ${target}`, `${target} पर कोड भेजा गया`) : tr(locale, "Sending code…", "कोड भेज रहे हैं…")}</div>
                 <InputOTP maxLength={6} value={code} onChange={(v) => { setCode(v); if (v.length === 6) void verify(v); }} autoFocus aria-label="One-time code" isDisabled={busy}>
                   <InputOTP.Group>{[0, 1, 2, 3, 4, 5].map((i) => <InputOTP.Slot key={i} index={i} />)}</InputOTP.Group>
                 </InputOTP>

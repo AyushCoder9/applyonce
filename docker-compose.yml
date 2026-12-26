@@ -11,15 +11,12 @@ services:
   redis:
     image: redis:7-alpine
     ports: ["6380:6379"]
-  minio:
-    image: minio/minio
-    command: server /data --console-address ":9001"
-    ports: ["9002:9000", "9003:9001"]
-    environment: { MINIO_ROOT_USER: applyonce, MINIO_ROOT_PASSWORD: applyonce123 }
-    volumes: [minio:/data]
-  minio-init:
-    image: minio/mc
-    depends_on: [minio]
-    entrypoint: >
-      /bin/sh -c "sleep 3; mc alias set local http://minio:9000 applyonce applyonce123; mc mb -p local/applyonce-docs; exit 0"
-volumes: { pgdata: {}, minio: {} }
+  # Local S3-compatible store (MinIO images were withdrawn from public registries).
+  # Dev only: production uses Vercel Blob (STORAGE_DRIVER=blob) or real S3.
+  s3:
+    image: adobe/s3mock:4.7.0
+    ports: ["9002:9090"]
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: applyonce-docs
+      initialBuckets: applyonce-docs
+volumes: { pgdata: {} }

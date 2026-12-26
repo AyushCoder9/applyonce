@@ -6,6 +6,18 @@ This repository contains the production-shaped ApplyOnce sandbox, built as a Typ
 
 Live reviewer surfaces: [ApplyOnce](https://applyonce-silk.vercel.app) and the independent [Bharat Test Agency portal](https://applyonce-bta-demo.vercel.app).
 
+## Product (SaaS) — what's new
+
+- **Universal autofill extension**: fills any form on any site (iframes, shadow DOM, React/Vue forms), attaches photo/signature/resume with automatic resizing to portal limits, answers free-text questions from saved answers or AI drafts, never submits. See `apps/extension/README.md`.
+- **AI** (Vercel AI Gateway): label-only field mapping, answer drafting from non-sensitive facts, resume → profile import with per-fact approval.
+- **PDF form filler** (`/app/pdf`), **Saved answers** (`/app/answers`).
+- **Plans & billing**: Free / Pro (₹149/mo, ₹1,490/yr) with metered usage, Stripe Checkout, customer portal and signed webhooks.
+- **Production auth**: mobile OTP (MSG91, DLT), email OTP (Resend), Google sign-in, passkeys; `APPLYONCE_MODE=production` refuses every mock provider.
+- **Public site**: pricing, FAQ (+JSON-LD), extension, about, contact (with admin inbox), real terms/privacy, sitemap/robots.
+- **Admin console**: users (search, suspend, grant Pro, roles), revenue & usage, support inbox — on top of partners, providers, queues, flags, audit, data requests.
+
+**Going live:** follow [docs/LAUNCH-GUIDE.md](docs/LAUNCH-GUIDE.md) — hosting, accounts, env vars, Stripe/SMS/email/Google setup, Chrome Web Store, compliance and costs.
+
 ## What you can demonstrate
 
 - **Evidence readiness:** see missing, expired, conflicting and out-of-scope requirements before starting an application. Open the source details and follow repair links.
@@ -17,7 +29,7 @@ Live reviewer surfaces: [ApplyOnce](https://applyonce-silk.vercel.app) and the i
 
 ## Run locally
 
-Requires Node 24 LTS, pnpm 9 and Docker.
+Requires Node 24 LTS, pnpm 9 and Docker. Local services: Postgres, Redis and an S3-compatible store (s3mock).
 
 ```bash
 corepack enable

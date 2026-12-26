@@ -1,0 +1,8 @@
+# Mac cleanup backup (26 Dec 2026)
+
+Snapshot of uncommitted work taken before tidying the Mac.
+
+- Folder: `~/Desktop/PROJECTS/Hackathon/applyonce`
+- Branch at the time: `ayush-code/saas-launch` (commit 25a9e5496)
+- Files changed: 118
+- Left out on purpose (secrets or >50 MB, still on the Mac): .env.example, docs/LAUNCH-GUIDE.md

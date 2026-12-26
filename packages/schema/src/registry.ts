@@ -105,6 +105,9 @@ export const REGISTRY: readonly FieldDef[] = [
   f("contact.email_primary", "contact", "email", "Email (primary)", "ईमेल (प्राथमिक)", { sources: ["provider_verified", "self_declared"] }),
   f("contact.email_secondary", "contact", "email", "Email (alternate)", "ईमेल (वैकल्पिक)", { sources: SELF }),
   f("contact.whatsapp_optin", "contact", "bool", "WhatsApp updates", "व्हाट्सऐप अपडेट", { sources: SELF }),
+  f("contact.linkedin_url", "contact", "string", "LinkedIn profile URL", "लिंक्डइन प्रोफ़ाइल", { sources: SELF_DOC, maxLen: 200 }),
+  f("contact.github_url", "contact", "string", "GitHub profile URL", "गिटहब प्रोफ़ाइल", { sources: SELF_DOC, maxLen: 200 }),
+  f("contact.portfolio_url", "contact", "string", "Website / portfolio URL", "वेबसाइट / पोर्टफोलियो", { sources: SELF_DOC, maxLen: 200 }),
 
   // ---------- address ----------
   ...address("permanent", "Permanent", "स्थायी"),
@@ -187,6 +190,12 @@ export const REGISTRY: readonly FieldDef[] = [
   f("employment.history.ctc", "employment", "money", "Annual CTC (₹)", "वार्षिक सीटीसी (₹)", { repeat: "employment.history", sensitive: true, purposes: ["employment", "kyc_financial"] }),
   f("employment.history.experience_letter", "employment", "file_ref", "Experience letter", "अनुभव पत्र", { repeat: "employment.history" }),
   f("employment.experience_total_months", "employment", "int", "Total experience (months)", "कुल अनुभव (माह)", { derived: true, min: 0 }),
+  f("employment.experience_years", "employment", "number", "Total experience (years)", "कुल अनुभव (वर्ष)", { sources: SELF_DOC, min: 0, max: 60 }),
+  f("employment.notice_period_days", "employment", "int", "Notice period (days)", "नोटिस अवधि (दिन)", { sources: SELF, min: 0, max: 365 }),
+  f("employment.expected_ctc", "employment", "money", "Expected annual CTC (₹)", "अपेक्षित वार्षिक सीटीसी (₹)", { sources: SELF, sensitive: true, purposes: ["employment"] }),
+  f("employment.skills", "employment", "string[]", "Key skills", "मुख्य कौशल", { sources: SELF_DOC }),
+  f("employment.summary", "employment", "text", "Professional summary", "पेशेवर सारांश", { sources: SELF_DOC, maxLen: 2000 }),
+  f("employment.resume", "employment", "file_ref", "Resume / CV", "बायोडाटा / सीवी", { sources: SELF }),
 
   // ---------- health (opt-in; strongest gating) ----------
   f("health.allergies", "health", "string[]", "Allergies", "एलर्जी", { sensitive: true, sources: SELF_DOC, purposes: ["healthcare"] }),

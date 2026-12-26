@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter, Bricolage_Grotesque, Noto_Sans_Devanagari, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
+import { deploymentAppUrl } from "@/lib/urls";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 const bricolage = Bricolage_Grotesque({ subsets: ["latin"], display: "swap", variable: "--font-bricolage" });
@@ -12,6 +13,9 @@ export const metadata: Metadata = {
   title: { default: "ApplyOnce — Verify once. Apply anywhere.", template: "%s · ApplyOnce" },
   description: "Enter your details once, verify them against the issuer, and apply to any exam, college, scholarship, job or KYC with one consent tap.",
   manifest: "/manifest.webmanifest",
+  metadataBase: new URL(deploymentAppUrl()),
+  openGraph: { siteName: "ApplyOnce", type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
 };
 export const viewport: Viewport = { themeColor: "#4f46e5", width: "device-width", initialScale: 1, viewportFit: "cover" };
 

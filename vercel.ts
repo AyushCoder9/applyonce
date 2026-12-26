@@ -5,7 +5,8 @@ const isDemoPortal = process.env.APPLYONCE_DEPLOY_TARGET === "portal" || process
 export const config: VercelConfig = {
   framework: "nextjs",
   installCommand: "pnpm install --frozen-lockfile",
-  buildCommand: isDemoPortal ? "pnpm --filter @applyonce/demo-exam-portal build" : "pnpm --filter @applyonce/web build",
+  // The web build also packages the browser extension (pointed at NEXT_PUBLIC_APP_URL) into /downloads.
+  buildCommand: isDemoPortal ? "pnpm --filter @applyonce/demo-exam-portal build" : "pnpm --filter @applyonce/extension package && pnpm --filter @applyonce/web build",
   outputDirectory: isDemoPortal ? "apps/demo-exam-portal/.next" : "apps/web/.next",
   // Keep compute beside the current Neon and private Blob data plane. This
   // avoids several transatlantic round trips on every authenticated render.

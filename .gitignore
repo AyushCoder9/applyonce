@@ -18,3 +18,4 @@ graphify-out/cache
 test-results-*
 .env*
 !.env.example
+apps/web/public/downloads/

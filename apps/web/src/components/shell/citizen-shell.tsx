@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, UserRound, Send, ListChecks, FileText, BadgeCheck, Link2, Users, Settings, Menu, FlaskConical, type LucideIcon } from "lucide-react";
-const icons: Record<string, LucideIcon> = { House, UserRound, Send, ListChecks, FileText, BadgeCheck, Link2, Users, Settings, Menu };
+import { House, UserRound, Send, ListChecks, FileText, BadgeCheck, Link2, Users, Settings, Menu, FlaskConical, MessageSquareText, FileInput, Puzzle, CreditCard, type LucideIcon } from "lucide-react";
+const icons: Record<string, LucideIcon> = { House, UserRound, Send, ListChecks, FileText, BadgeCheck, Link2, Users, Settings, Menu, MessageSquareText, FileInput, Puzzle, CreditCard };
 import { Avatar } from "@heroui/react";
 import { CITIZEN_NAV, MOBILE_TABS } from "./nav";
 import { ProfileSwitcher, type SwitchableProfile } from "./profile-switcher";
@@ -18,7 +18,7 @@ export function CitizenShell({ children, user, profiles, activeProfileId, unread
   const active = (href: string) => (href === "/app" ? path === "/app" : path.startsWith(href));
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[240px_1fr]">
-      <aside className="hidden lg:flex flex-col gap-1 border-r border-line bg-surface px-4 py-6 sticky top-0 h-dvh">
+      <aside className="hidden lg:flex flex-col gap-1 overflow-y-auto border-r border-line bg-surface px-4 py-6 sticky top-0 h-dvh">
         <Link href="/app" className="flex items-center gap-2 px-2 mb-6"><img src="/icon.svg" alt="" className="size-8 rounded-lg" /><span className="font-display text-xl font-bold">ApplyOnce</span></Link>
         {CITIZEN_NAV.map((n) => (
           <Link key={n.href} href={n.href} aria-current={active(n.href) ? "page" : undefined}

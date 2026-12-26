@@ -12,6 +12,7 @@ export const user = pgTable("user", {
   phoneNumberVerified: boolean("phone_number_verified").notNull().default(false),
   locale: text("locale").notNull().default("en"),
   role: text("role").notNull().default("citizen"), // citizen | admin
+  suspendedAt: ts("suspended_at"),                 // admin suspension; blocks sign-in, sessions and extension tokens
   createdAt: createdAt(),
   updatedAt: updatedAt(),
 });

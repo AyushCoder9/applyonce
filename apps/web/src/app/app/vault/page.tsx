@@ -5,6 +5,9 @@ import { SECTION_META, fieldsInSection } from "@applyonce/schema";
 import { SectionCard, PageHeader, ProgressRing } from "@applyonce/ui";
 import { requireUser, requireProfileAccess, scopeAllows } from "@/lib/session";
 import { localeOf, tr, SECTION_ICON } from "@/components/vault/i18n";
+import { ResumeImport } from "@/components/saas/resume-import";
+import { aiConfigured } from "@/lib/ai";
+import { demoMode } from "@/lib/mode";
 
 export const metadata = { title: "My profile" };
 export default async function VaultPage() {
@@ -16,8 +19,9 @@ export default async function VaultPage() {
   const tot = sections.reduce((n, x) => n + x.c.total, 0), filled = sections.reduce((n, x) => n + x.c.filled, 0), ver = sections.reduce((n, x) => n + x.c.verified, 0);
   return (
     <div>
-      <PageHeader title={tr(locale, "My profile", "मेरी प्रोफ़ाइल")} subtitle={tr(locale, `${a.profile.displayName} · every value shows its source, verification strength and sharing history. Provider records are simulated in this public sandbox.`, `${a.profile.displayName} · हर मान अपना स्रोत, सत्यापन स्तर और साझा इतिहास दिखाता है। इस सार्वजनिक सैंडबॉक्स में प्रदाता रिकॉर्ड नकली हैं।`)}
+      <PageHeader title={tr(locale, "My profile", "मेरी प्रोफ़ाइल")} subtitle={tr(locale, `${a.profile.displayName} · fill this once — the extension and PDF filler reuse it everywhere. Every value shows its source and sharing history.${demoMode() ? " Provider records are simulated in this sandbox." : ""}`, `${a.profile.displayName} · इसे एक बार भरें — एक्सटेंशन और PDF फ़िलर इसे हर जगह इस्तेमाल करते हैं।${demoMode() ? " इस सैंडबॉक्स में प्रदाता रिकॉर्ड नकली हैं।" : ""}`)}
         actions={<ProgressRing value={filled} max={tot} label={tr(locale, `${ver} verified`, `${ver} सत्यापित`)} />} />
+      <ResumeImport enabled={aiConfigured()} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="section-grid">
         {sections.map(({ m, c, n }) => {
           const I = icons[SECTION_ICON[m.icon] ?? "Folder"];

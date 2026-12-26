@@ -1,8 +1,8 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, FileInput, Users, Code2, UserPlus, Settings, Building2, Plug, ListOrdered, Flag, ScrollText, Inbox, type LucideIcon } from "lucide-react";
-const icons: Record<string, LucideIcon> = { LayoutDashboard, FileInput, Users, Code2, UserPlus, Settings, Building2, Plug, ListOrdered, Flag, ScrollText, Inbox };
+import { LayoutDashboard, FileInput, Users, Code2, UserPlus, Settings, Building2, Plug, ListOrdered, Flag, ScrollText, Inbox, IndianRupee, Mail, type LucideIcon } from "lucide-react";
+const icons: Record<string, LucideIcon> = { LayoutDashboard, FileInput, Users, Code2, UserPlus, Settings, Building2, Plug, ListOrdered, Flag, ScrollText, Inbox, IndianRupee, Mail };
 
 export function SideShell({ children, nav, title, subtitle, footer }: { children: React.ReactNode; nav: readonly { href: string; label: string; icon: string }[]; title: string; subtitle?: string; footer?: React.ReactNode }) {
   const path = usePathname();

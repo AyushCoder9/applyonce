@@ -1,5 +1,17 @@
 # Current progress and handoff
 
+## 30 November 2026 — SaaS launch build (branch `ayush-code/saas-launch`)
+
+- Universal extension engine: shared field matcher (`packages/schema/src/field-match.ts`, 86 tests), frame/shadow-DOM scanner, framework-safe filling, document attach with photo/signature resizing, saved answers + AI drafts, undo, tracker drafts, shortcut/context menu, trusted-origin allowlist. Verified in real Chromium (`apps/web/scripts/extension-e2e.mjs`).
+- AI via Vercel AI Gateway (`apps/web/src/lib/ai.ts`): label-only field mapping, answer drafting from non-sensitive facts, resume import as reviewable proposals.
+- PDF form filler, saved answers, plans/usage metering, Stripe billing (checkout, portal, signed idempotent webhook).
+- Production auth: MSG91 SMS + Resend email providers, email OTP, Google, email step-up, suspension; `APPLYONCE_MODE=production` refuses all mock providers; open-redirect fix on login.
+- Public site (pricing, FAQ, extension, about, contact, terms, privacy, sitemap, robots) and admin (users, revenue, inbox).
+- Local infra: MinIO images were withdrawn from registries → `adobe/s3mock` in docker-compose.
+- Validation: typecheck 11/11, lint + interaction audit, 200 unit tests, production build, SaaS smoke (21 checks) and extension E2E (13 checks).
+- Launch steps, costs and compliance: `docs/LAUNCH-GUIDE.md`.
+
+
 Updated 7 September 2026. Repository: AyushCoder9/applyonce. This update continues the ApplyOnce monorepo already on main; it preserves the ApplyOnce history.
 
 ## Delivered in this audit

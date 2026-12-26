@@ -8,11 +8,16 @@ import { STEP_UP_WINDOW_MS } from "@/lib/session";
 /** POST {method:'otp', code} | {method:'passkey'} → marks session.steppedUpAt (valid 5 min). */
 export const POST = handler(async (req) => {
   const { session, user } = await citizen(req);
-  const b = await body(req, z.object({ method: z.enum(["otp", "passkey"]), code: z.string().optional() }));
+  const b = await body(req, z.object({ method: z.enum(["otp", "email_otp", "passkey"]), code: z.string().optional() }));
   if (b.method === "otp") {
     const phone = (user as { phoneNumber?: string | null }).phoneNumber;
     if (!phone || !b.code) throw new ApiError(400, "OTP_REQUIRED", "Enter the 6-digit code");
     try { await auth.api.verifyPhoneNumber({ body: { phoneNumber: phone, code: b.code, disableSession: true }, headers: await headers() }); }
+    catch { throw new ApiError(401, "INVALID_OTP", "Wrong code. Check and try again."); }
+  } else if (b.method === "email_otp") {
+    const email = user.email && !user.email.endsWith("@phone.applyonce.local") ? user.email : null;
+    if (!email || !b.code) throw new ApiError(400, "OTP_REQUIRED", "Enter the 6-digit code");
+    try { await auth.api.checkVerificationOTP({ body: { email, type: "sign-in", otp: b.code }, headers: await headers() }); }
     catch { throw new ApiError(401, "INVALID_OTP", "Wrong code. Check and try again."); }
   } else {
     const row = await db.query.session.findFirst({where:eq(t.session.id,session.session.id)});

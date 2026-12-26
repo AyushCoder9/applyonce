@@ -16,7 +16,12 @@
     "SETU_*",
     "DIGILOCKER_*",
     "MSG91_*",
-    "RESEND_*"
+    "RESEND_*",
+    "STRIPE_*",
+    "AI_*",
+    "GOOGLE_*",
+    "EMAIL_*",
+    "SUPPORT_EMAIL"
   ],
   "tasks": {
     "build": {

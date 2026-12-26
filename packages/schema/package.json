@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "exports": { ".": "./src/index.ts" },
+  "exports": { ".": "./src/index.ts", "./field-match": "./src/field-match.ts" },
   "scripts": { "test": "vitest run", "typecheck": "tsc --noEmit" },
   "dependencies": { "zod": "catalog:" },
   "devDependencies": { "typescript": "catalog:", "vitest": "catalog:", "@types/node": "catalog:" }
